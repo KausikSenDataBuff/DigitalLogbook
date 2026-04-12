@@ -1,0 +1,125 @@
+E3 Sync    S1 Queue    T2 Processor    FIFO + retry
+
+E3 S1 T2 Queue Processor FIFO and Retry
+
+Agent Sync Agent
+Epic Sync Engine
+Priority Critical
+Story Points 13
+
+Objective
+
+Implement the core queue processor responsible for executing queued operations in FIFO order and ensuring reliable delivery to the backend using retry logic with exponential backoff.
+
+Scope
+
+Build a queue processing engine that reads from the sync queue processes operations sequentially and updates their status based on execution results.
+
+Deliverables
+
+Files to create or update
+
+src services sync queueProcessor.ts
+src services sync syncManager.ts
+src db tables sync queue.ts
+
+Functional Requirements
+
+1 Queue Processing
+
+Fetch items from sync queue where status is pending or failed
+Process items in FIFO order based on timestamp
+
+2 Processing Flow per Item
+
+Mark item as syncing
+Call backend API with payload
+On success
+Mark queue item as completed
+Update corresponding logbook entry syncStatus to synced
+On failure
+Increment retryCount
+Update status to failed or pending based on retry policy
+
+3 Retry Logic
+
+Implement exponential backoff strategy
+Retry delay increases with retryCount
+Configurable max retry limit
+After max retries mark item as failed
+
+4 Idempotency
+
+Ensure duplicate processing does not create duplicate records
+Use entityId and operation type for safe retries
+
+5 Concurrency Control
+
+Only one processor instance should run at a time
+Prevent parallel processing of same queue items
+
+6 Integration with Sync Manager
+
+Processor should be triggered by sync manager on connectivity change
+Allow manual trigger for testing
+
+Dependencies
+
+Depends on
+Sync queue table in IndexedDB
+Backend API endpoints for logbook submission
+
+Used by
+
+Sync manager
+Logbook submission flow
+
+Acceptance Criteria
+
+Scenario FIFO processing
+Given multiple queue items
+When processing starts
+Then items are processed in timestamp order
+
+Scenario successful processing
+Given valid API response
+When item is processed
+Then status is marked completed
+And logbook entry is marked synced
+
+Scenario retry on failure
+Given API failure
+When processing item
+Then retryCount increments
+And item is retried after delay
+
+Scenario max retries reached
+Given retryCount exceeds limit
+When processing fails
+Then item is marked failed
+
+Scenario idempotent execution
+Given same item processed multiple times
+When retries occur
+Then no duplicate records are created
+
+Non Functional Requirements
+
+Processing should be efficient and non blocking
+Must handle large queue sizes
+No data loss during processing
+Retry delays should not block UI responsiveness
+
+Definition of Done
+
+Queue processor implemented with FIFO logic
+Retry mechanism with exponential backoff implemented
+Status transitions handled correctly
+Integration with sync manager completed
+Unit and integration tests passing
+Handles offline to online transition reliably
+
+Notes
+
+This is the core engine of the offline first architecture.
+All reliability guarantees depend on this component working correctly.
