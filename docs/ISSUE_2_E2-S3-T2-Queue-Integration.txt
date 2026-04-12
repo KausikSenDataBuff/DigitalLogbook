@@ -1,0 +1,133 @@
+E2 Logbook    S3 Submit    T2 Queue    Queue integration
+
+E2 S3 T2 Sync Queue Integration for Logbook Submission
+
+Agent Sync Agent
+Epic Logbook Entry Management
+Priority Critical
+Story Points 13
+
+Objective
+
+Implement integration between logbook submission flow and the sync queue so that all create and update operations are reliably queued when offline and processed when connectivity is restored.
+
+Scope
+
+Extend the submission workflow to enqueue operations into the sync queue instead of directly calling the backend when offline. Ensure seamless handling of both online and offline scenarios.
+
+Deliverables
+
+Files to create or update
+
+src services sync syncManager.ts
+src services sync queueProcessor.ts
+src db tables sync queue.ts
+src features logbook services logbookService.ts
+
+Functional Requirements
+
+1 When user submits a logbook entry
+
+If online
+Attempt API call immediately
+On failure fallback to queue
+If offline
+Add operation to sync queue
+
+2 Queue entry structure must include
+
+operation create or update
+entityType logbook entry
+entityId
+payload full logbook entry
+timestamp
+retryCount default 0
+status pending
+
+3 Sync manager must
+
+listen to connectivity changes
+trigger queue processing when online
+process queue in FIFO order
+
+4 Queue processor must
+
+pick pending items
+mark as syncing
+call backend API
+on success mark as completed
+on failure increment retryCount and mark as failed
+
+5 Retry logic
+
+implement exponential backoff
+configurable retry limit
+move to failed state after max retries
+
+6 Update logbook entry status
+
+on enqueue set syncStatus pending
+on processing set syncing
+on success set synced
+on failure set conflict or failed
+
+Dependencies
+
+Depends on
+IndexedDB schema and sync queue table
+Backend API for logbook submission
+
+Used by
+Logbook form submission flow
+Offline handling system
+
+Acceptance Criteria
+
+Scenario offline submission
+Given no internet
+When user submits entry
+Then entry is added to sync queue
+And syncStatus is pending
+
+Scenario online submission success
+Given internet available
+When user submits entry
+Then API call succeeds
+And entry is marked synced
+
+Scenario online submission failure
+Given internet available
+When API fails
+Then entry is added to sync queue
+
+Scenario queue processing
+Given pending queue items
+When connectivity is restored
+Then queue is processed in order
+
+Scenario retry logic
+Given API failure
+When retry count is below limit
+Then retry is attempted
+Else status is marked failed
+
+Non Functional Requirements
+
+No data loss during failures
+Queue processing should be idempotent
+Handle duplicate submissions safely
+Processing latency should be minimal after reconnect
+
+Definition of Done
+
+Queue integration implemented in submission flow
+Sync manager triggers processing correctly
+Retry logic implemented with backoff
+Statuses updated correctly across lifecycle
+Unit and integration tests passing
+Works correctly in offline to online transitions
+
+Notes
+
+This is a critical integration task connecting UI DB and backend.
+Incorrect implementation will break offline first guarantees and lead to data inconsistency.
