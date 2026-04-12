@@ -1,8 +1,8 @@
 {
-  "name": "digital-logbook",
+  "name": "digital-logbook-frontend",
   "version": "1.0.0",
-  "description": "Agentic SDLC based development of a simple digital logbook",
-  "main": "index.js",
+  "description": "Frontend for DigitalLogbook with IndexedDB implementation",
+  "main": "src/index.ts",
   "scripts": {
     "test": "jest",
     "test:watch": "jest --watch",
