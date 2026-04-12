@@ -1,0 +1,219 @@
+# Development Commands Log - DigitalLogbook Repository
+## Task: E2-S1/T1-indexeddb-schema (IndexedDB Schema Design)
+
+## Initial Setup Commands
+```
+# Check current directory contents
+ls -la
+
+# Clone the DigitalLogbook repository
+git clone https://github.com/KausikSenDataBuff/DigitalLogbook.git
+
+# Navigate to the repository
+cd DigitalLogbook
+
+# Check git status
+git status
+
+# Create folder structure with .gitkeep files
+mkdir -p apps/frontend/src/db
+mkdir -p apps/frontend/src/db/tables
+mkdir -p apps/frontend/src/__tests__
+mkdir -p apps/frontend/src/db/tables
+mkdir -p packages/shared-types
+mkdir -p packages/api-client
+mkdir -p packages/sync-core
+mkdir -p infra/docker
+mkdir -p infra/ci-cd
+mkdir -p docs
+
+# Create .gitkeep files to track empty directories
+echo "# .gitkeep - placeholder to keep empty directory in git" > apps/frontend/.gitkeep
+echo "# .gitkeep - placeholder to keep empty directory in git" > apps/backend/.gitkeep
+echo "# .gitkeep - placeholder to keep empty directory in git" > packages/shared-types/.gitkeep
+echo "# .gitkeep - placeholder to keep empty directory in git" > packages/api-client/.gitkeep
+echo "# .gitkeep - placeholder to keep empty directory in git" > packages/sync-core/.gitkeep
+echo "# .gitkeep - placeholder to keep empty directory in git" > infra/docker/.gitkeep
+echo "# .gitkeep - placeholder to keep empty directory in git" > infra/ci-cd/.gitkeep
+echo "# .gitkeep - placeholder to keep empty directory in git" > docs/.gitkeep
+
+# Create src directory structure
+mkdir -p apps/frontend/src
+```
+
+## Branch Management Commands
+```
+# Create development branch
+git checkout -b development
+
+# Create feature branch
+git checkout -b feat/E2-S1-create-logbook-offline
+
+# Create task branch
+git checkout -b task/E2-S1/T1-indexeddb-schema
+
+# Alternatively, using GitHub API (as we did):
+# gh api -X POST repos/KausikSenDataBuff/DigitalLogbook/git/refs -f ref='refs/heads/development' -f sha=<commit-sha>
+# gh api -X POST repos/KausikSenDataBuff/DigitalLogbook/git/refs -f ref='refs/heads/feat/E2-S1-create-logbook-offline' -f sha=<commit-sha>
+# gh api -X POST repos/KausikSenDataBuff/DigitalLogbook/git/refs -f ref='refs/heads/task/E2-S1/T1-indexeddb-schema' -f sha=<commit-sha>
+
+# Check current branch
+git branch
+
+# List all branches
+git branch -a
+
+# Switch between branches
+git checkout development
+git checkout feat/E2-S1-create-logbook-offline
+git checkout task/E2-S1/T1-indexeddb-schema
+```
+
+## Issue Analysis Commands
+```
+# Read issue #1 from GitHub repository
+gh api repos/KausikSenDataBuff/DigitalLogbook/issues/1
+
+# Save issue description to file
+gh api repos/KausikSenDataBuff/DigitalLogbook/issues/1 > task1-description.md
+
+# Alternatively, using the MCP function (as we did):
+# mcp__github__issue_read --owner KausikSenDataBuff --repo DigitalLogbook --issue_number 1 --method get
+```
+
+## Development Environment Setup Commands
+```
+# Initialize npm project
+npm init -y
+
+# Install development dependencies
+npm install --save-dev typescript @types/node @types/jest jest ts-jest
+
+# Install runtime dependencies
+npm install dexie uuid
+
+# Create TypeScript configuration
+npx tsc --init
+
+# Create Jest configuration
+npx ts-jest config:init
+
+# Or manually create configuration files as we did:
+# touch package.json tsconfig.json jest.config.js
+```
+
+## Implementation Commands
+```
+# Create database schema file
+touch apps/frontend/src/db/database.ts
+
+# Create table repository files
+touch apps/frontend/src/db/tables/logbook-entries.ts
+touch apps/frontend/src/db/tables/reference-data.ts
+touch apps/frontend/src/db/tables/sync-queue.ts
+
+# Create migrations file
+touch apps/frontend/src/db/migrations.ts
+
+# Create index file
+touch apps/frontend/src/db/index.ts
+
+# Create test files
+touch apps/frontend/src/__tests__/database.test.ts
+touch apps/frontend/src/__tests__/indexeddb-schema.test.ts
+touch apps/frontend/src/__tests__/setup.test.ts
+
+# Create documentation
+mkdir -p docs
+touch docs/TASK_E2-S1_T1-indexeddb-schema.md
+```
+
+## Testing Commands
+```
+# Install additional testing dependencies
+npm install --save-dev jest-environment-jsdom
+
+# Run all tests
+npm test
+
+# Run specific test files
+npm test -- --testPathPattern=indexeddb-schema.test.ts
+npm test -- --testPathPattern=database.test.ts
+
+# Run tests in watch mode
+npm run test:watch
+
+# Generate coverage report
+npm test -- --coverage
+```
+
+## Git Commands
+```
+# Check status of changes
+git status
+
+# Add files to staging
+git add .
+git add apps/frontend/src/db/database.ts
+git add apps/frontend/src/__tests__/database.test.ts
+git add docs/TASK_E2-S1_T1-indexeddb-schema.md
+
+# Commit changes
+git commit -m "Implement IndexedDB schema for logbook offline functionality"
+git commit -m "Add comprehensive documentation for Task E2-S1/T1-indexeddb-schema"
+git commit -m "Initial commit: folder structure and .gitkeep files"
+
+# Configure git user (if needed)
+git config user.email "167335484+KausikSenDataBuff@users.noreply.github.com"
+git config user.name "KausikSenDataBuff"
+
+# Push changes to remote repository
+git push origin task/E2-S1/T1-indexeddb-schema
+git push --set-upstream origin task/E2-S1/T1-indexeddb-schema
+
+# View commit history
+git log --oneline
+git log --oneline -10
+
+# Check differences
+git diff
+git diff --staged
+```
+
+## Verification Commands
+```
+# Check if Node.js and npm are available
+node --version
+npm --version
+
+# Verify TypeScript compilation
+npx tsc --noEmit
+
+# Run linting (if configured)
+npm run lint
+
+# Check repository status
+git status
+git branch -vv
+```
+
+## Repository Navigation Commands
+```
+# Return to parent directory
+cd ..
+
+# Navigate to specific directories
+cd DigitalLogbook
+cd apps/frontend/src/db
+cd apps/frontend/src/__tests__
+cd docs
+
+# List directory contents
+ls -la
+ls -la apps/
+ls -la apps/frontend/
+ls -la apps/frontend/src/
+ls -la apps/frontend/src/db/
+ls -la apps/frontend/src/__tests__/
+ls -la docs/
+```
